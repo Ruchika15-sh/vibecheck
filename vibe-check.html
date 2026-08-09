@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>VIBE CHECK — Style Sprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;0,6..96,900;1,6..96,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#121212;
+    --paper:#F7F5F1;
+    --paper-dim:#E8E4DC;
+    --crimson:#E8154C;
+    --acid:#D4FF3F;
+    --gold:#C9A227;
+    --muted:#9C9890;
+    --line:rgba(247,245,241,0.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Space Grotesk',sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:28px 14px 60px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .stage{
+    width:100%;
+    max-width:460px;
+  }
+
+  /* ---- masthead ---- */
+  .masthead{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    border-bottom:1px solid var(--line);
+    padding-bottom:10px;
+    margin-bottom:16px;
+  }
+  .masthead h1{
+    font-family:'Bodoni Moda',serif;
+    font-weight:900;
+    font-size:28px;
+    letter-spacing:0.5px;
+    margin:0;
+    line-height:0.9;
+  }
+  .masthead h1 span{color:var(--crimson);}
+  .masthead .meta{
+    text-align:right;
+    font-size:11px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .masthead .meta b{color:var(--acid);font-size:13px;display:block;letter-spacing:1px;}
+
+  /* ---- timer ---- */
+  .timerwrap{
+    height:3px;
+    background:var(--paper-dim);
+    background:rgba(255,255,255,0.08);
+    border-radius:2px;
+    overflow:hidden;
+    margin-bottom:22px;
+  }
+  .timerbar{
+    height:100%;
+    width:100%;
+    background:var(--acid);
+    transform-origin:left;
+    transition:width 1s linear, background 0.3s ease;
+  }
+
+  /* ---- mood card ---- */
+  .mood{
+    text-align:center;
+    margin-bottom:22px;
+  }
+  .mood .eyebrow{
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--crimson);
+    margin-bottom:6px;
+  }
+  .mood h2{
+    font-family:'Bodoni Moda',serif;
+    font-style:italic;
+    font-weight:700;
+    font-size:34px;
+    margin:0 0 8px;
+    line-height:1.05;
+  }
+  .mood p{
+    font-size:13px;
+    color:var(--muted);
+    max-width:340px;
+    margin:0 auto;
+    line-height:1.5;
+  }
+
+  /* ---- look preview + racks layout ---- */
+  .floor{
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+  }
+  .preview{
+    flex:0 0 118px;
+    background:var(--paper-dim);
+    border-radius:2px;
+    padding:10px 6px 14px;
+    position:relative;
+  }
+  .preview .label{
+    font-size:9px;
+    letter-spacing:2px;
+    color:var(--ink);
+    opacity:0.5;
+    text-align:center;
+    text-transform:uppercase;
+    margin-bottom:4px;
+  }
+  .preview svg{width:100%;height:auto;display:block;}
+  .preview .score-chip{
+    position:absolute;
+    top:8px;
+    right:8px;
+    background:var(--ink);
+    color:var(--acid);
+    font-size:10px;
+    font-weight:700;
+    padding:2px 6px;
+    border-radius:20px;
+    letter-spacing:0.5px;
+  }
+
+  .racks{flex:1;min-width:0;}
+  .rack{margin-bottom:14px;}
+  .rack .rack-title{
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:7px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .rack .rack-title::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .chip{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--paper);
+    font-family:'Space Grotesk',sans-serif;
+    font-size:11px;
+    letter-spacing:0.2px;
+    padding:6px 10px 6px 6px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  }
+  .chip:hover{border-color:var(--muted);}
+  .chip:active{transform:scale(0.97);}
+  .chip .swatch{
+    width:14px;height:14px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.25);
+    flex-shrink:0;
+  }
+  .chip.selected{
+    background:var(--paper);
+    color:var(--ink);
+    border-color:var(--paper);
+    font-weight:600;
+  }
+
+  /* ---- lock button ---- */
+  .lockwrap{margin-top:18px;text-align:center;}
+  .lockbtn{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    background:var(--crimson);
+    color:var(--paper);
+    border:none;
+    padding:13px 34px;
+    border-radius:2px;
+    cursor:pointer;
+    opacity:0.3;
+    pointer-events:none;
+    transition:opacity 0.2s ease, transform 0.1s ease;
+  }
+  .lockbtn.ready{opacity:1;pointer-events:auto;}
+  .lockbtn.ready:active{transform:scale(0.97);}
+
+  /* ---- grade overlay ---- */
+  .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(18,18,18,0.92);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.25s ease;
+    z-index:10;
+  }
+  .overlay.show{opacity:1;pointer-events:auto;}
+  .stamp{
+    text-align:center;
+    transform:scale(0.7) rotate(-4deg);
+    transition:transform 0.35s cubic-bezier(.2,1.4,.4,1);
+  }
+  .overlay.show .stamp{transform:scale(1) rotate(-4deg);}
+  .stamp .grade{
+    font-family:'Bodoni Moda',serif;
+    font-weight:900;
+    font-size:88px;
+    line-height:0.9;
+    border:6px solid currentColor;
+    padding:6px 26px 14px;
+    display:inline-block;
+  }
+  .stamp .caption{
+    margin-top:14px;
+    font-size:13px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .stamp .points{
+    margin-top:4px;
+    font-size:12px;
+    color:var(--acid);
+  }
+
+  /* ---- final screen ---- */
+  .final{text-align:center;padding-top:30px;}
+  .final .eyebrow{
+    font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--crimson);margin-bottom:10px;
+  }
+  .final h2{
+    font-family:'Bodoni Moda',serif;
+    font-style:italic;
+    font-weight:700;
+    font-size:38px;
+    margin:0 0 6px;
+  }
+  .final .score{
+    font-size:15px;color:var(--muted);margin-bottom:26px;
+  }
+  .final .score b{color:var(--acid);font-size:20px;}
+  .playagain{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    background:transparent;
+    color:var(--paper);
+    border:1px solid var(--paper);
+    padding:12px 30px;
+    border-radius:2px;
+    cursor:pointer;
+    transition:background 0.15s ease,color 0.15s ease;
+  }
+  .playagain:hover{background:var(--paper);color:var(--ink);}
+
+  .hidden{display:none !important;}
+
+  @media (max-width:380px){
+    .preview{flex-basis:100px;}
+    .mood h2{font-size:28px;}
+    .stamp .grade{font-size:64px;padding:5px 18px 10px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="masthead">
+    <h1>VIBE<span>·</span>CHECK</h1>
+    <div class="meta">LOOK <b id="roundLabel">01/05</b>STREAK <span id="streakLabel">0</span></div>
+  </div>
+
+  <div class="timerwrap"><div class="timerbar" id="timerbar"></div></div>
+
+  <div id="game">
+    <div class="mood">
+      <div class="eyebrow">TODAY'S BRIEF</div>
+      <h2 id="moodTitle">—</h2>
+      <p id="moodDesc">—</p>
+    </div>
+
+    <div class="floor">
+      <div class="preview">
+        <div class="label">The Look</div>
+        <svg viewBox="0 0 140 210" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="70" cy="28" r="16" fill="#D8CFC0"/>
+          <path id="topShape" d="M42,50 L98,50 L92,118 L48,118 Z" fill="#333" style="transition:fill 0.25s ease;"/>
+          <path id="bottomShape" d="M48,118 L92,118 L102,198 L76,198 L70,150 L64,198 L38,198 Z" fill="#333" style="transition:fill 0.25s ease;"/>
+          <circle id="accShape" cx="70" cy="56" r="6" fill="#333" style="transition:fill 0.25s ease;"/>
+        </svg>
+        <div class="score-chip" id="totalChip">0 PTS</div>
+      </div>
+
+      <div class="racks">
+        <div class="rack">
+          <div class="rack-title">Top</div>
+          <div class="chips" id="rackTop"></div>
+        </div>
+        <div class="rack">
+          <div class="rack-title">Bottom</div>
+          <div class="chips" id="rackBottom"></div>
+        </div>
+        <div class="rack">
+          <div class="rack-title">Accessory</div>
+          <div class="chips" id="rackAccessory"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lockwrap">
+      <button class="lockbtn" id="lockBtn">Lock Look</button>
+    </div>
+  </div>
+
+  <div class="final hidden" id="finalScreen">
+    <div class="eyebrow">FINAL EDIT</div>
+    <h2 id="finalTitle">—</h2>
+    <div class="score">TOTAL SCORE <b id="finalScore">0</b></div>
+    <button class="playagain" id="playAgainBtn">Play Again</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="stamp" id="stampBox">
+    <div class="grade" id="stampGrade">A</div>
+    <div class="caption" id="stampCaption">CHIC</div>
+    <div class="points" id="stampPoints">+0 PTS</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const ITEMS = {
+    top: [
+      {name:'Blazer', tags:['preppy','minimal'], color:'#1F2A44'},
+      {name:'Corset Top', tags:['edgy','romantic'], color:'#8B1E3F'},
+      {name:'Turtleneck', tags:['academia','minimal'], color:'#2B2B2B'},
+      {name:'Band Tee', tags:['grunge','y2k'], color:'#111111'},
+      {name:'Silk Blouse', tags:['elegant','vintage'], color:'#EDE6D6'},
+      {name:'Crop Hoodie', tags:['streetwear','y2k'], color:'#B7A6D9'},
+    ],
+    bottom: [
+      {name:'Tailored Trousers', tags:['preppy','minimal'], color:'#4A4A4A'},
+      {name:'Plaid Skirt', tags:['academia','preppy'], color:'#6B5B3E'},
+      {name:'Cargo Pants', tags:['streetwear','grunge'], color:'#5A6B47'},
+      {name:'Leather Pants', tags:['edgy','grunge'], color:'#161616'},
+      {name:'Wide Denim', tags:['y2k','streetwear'], color:'#3C5A78'},
+      {name:'Slip Skirt', tags:['romantic','vintage'], color:'#C89A9A'},
+    ],
+    accessory: [
+      {name:'Pearl Necklace', tags:['preppy','vintage'], color:'#EFE9DD'},
+      {name:'Chunky Boots', tags:['grunge','streetwear'], color:'#4B3621'},
+      {name:'Beret', tags:['academia','vintage'], color:'#6E1E30'},
+      {name:'Layered Chains', tags:['edgy','y2k'], color:'#C9A227'},
+      {name:'Silk Scarf', tags:['elegant','romantic'], color:'#2F5D50'},
+      {name:'Baguette Bag', tags:['preppy','elegant'], color:'#A9825A'},
+    ]
+  };
+
+  const MOODS = [
+    {name:'Dark Academia', desc:'Candlelit libraries, tweed, and a permanently overdue reading list.', tags:['academia','vintage','minimal']},
+    {name:'Y2K Revival', desc:'Low-rise, high-shine, everything a little too much.', tags:['y2k','streetwear','edgy']},
+    {name:'Old Money', desc:'Quiet wealth. Nothing loud, everything expensive.', tags:['preppy','elegant','minimal']},
+    {name:'Grunge Rebel', desc:'Thrifted, torn, allergic to trying too hard.', tags:['grunge','edgy','streetwear']},
+    {name:'Romantic Core', desc:'Soft fabrics, softer edges, main-character energy.', tags:['romantic','vintage','elegant']},
+  ];
+
+  const TOTAL_ROUNDS = 5;
+  const ROUND_TIME = 20;
+
+  let round = 0;
+  let streak = 0;
+  let totalScore = 0;
+  let selections = {};
+  let locked = false;
+  let timeLeft = ROUND_TIME;
+  let timerId = null;
+
+  const el = id => document.getElementById(id);
+  const roundLabel = el('roundLabel');
+  const streakLabel = el('streakLabel');
+  const timerbar = el('timerbar');
+  const moodTitle = el('moodTitle');
+  const moodDesc = el('moodDesc');
+  const lockBtn = el('lockBtn');
+  const overlay = el('overlay');
+  const gameBox = el('game');
+  const finalScreen = el('finalScreen');
+  const totalChip = el('totalChip');
+
+  function shapeFill(id, color){ el(id).setAttribute('fill', color || '#333'); }
+
+  function buildRack(category){
+    const wrap = el('rack' + category.charAt(0).toUpperCase() + category.slice(1));
+    wrap.innerHTML = '';
+    ITEMS[category].forEach(item=>{
+      const btn = document.createElement('button');
+      btn.className = 'chip';
+      btn.innerHTML = `<span class="swatch" style="background:${item.color}"></span>${item.name}`;
+      btn.addEventListener('click', ()=>selectItem(category, item, btn));
+      wrap.appendChild(btn);
+    });
+  }
+
+  function selectItem(category, item, btn){
+    if(locked) return;
+    selections[category] = item;
+    [...btn.parentElement.children].forEach(c=>c.classList.remove('selected'));
+    btn.classList.add('selected');
+    const shapeId = category === 'top' ? 'topShape' : category === 'bottom' ? 'bottomShape' : 'accShape';
+    shapeFill(shapeId, item.color);
+    updateLockState();
+  }
+
+  function updateLockState(){
+    const ready = selections.top && selections.bottom && selections.accessory;
+    lockBtn.classList.toggle('ready', !!ready && !locked);
+  }
+
+  function startRound(){
+    locked = false;
+    selections = {};
+    timeLeft = ROUND_TIME;
+    const mood = MOODS[round];
+    moodTitle.textContent = mood.name;
+    moodDesc.textContent = mood.desc;
+    roundLabel.textContent = String(round+1).padStart(2,'0') + '/0' + TOTAL_ROUNDS;
+    streakLabel.textContent = streak;
+    totalChip.textContent = totalScore + ' PTS';
+
+    shapeFill('topShape', '#333');
+    shapeFill('bottomShape', '#333');
+    shapeFill('accShape', '#333');
+
+    buildRack('top');
+    buildRack('bottom');
+    buildRack('accessory');
+    lockBtn.classList.remove('ready');
+
+    timerbar.style.background = 'var(--acid)';
+    timerbar.style.width = '100%';
+    clearInterval(timerId);
+    timerId = setInterval(tick, 1000);
+  }
+
+  function tick(){
+    timeLeft -= 1;
+    const pct = Math.max(0, (timeLeft/ROUND_TIME)*100);
+    timerbar.style.width = pct + '%';
+    if(pct < 30) timerbar.style.background = 'var(--crimson)';
+    if(timeLeft <= 0){
+      clearInterval(timerId);
+      lockLook();
+    }
+  }
+
+  function scoreRound(){
+    const mood = MOODS[round];
+    let matchPoints = 0;
+    ['top','bottom','accessory'].forEach(cat=>{
+      const item = selections[cat];
+      if(!item) return;
+      const matches = item.tags.filter(t=>mood.tags.includes(t)).length;
+      matchPoints += matches * 10;
+    });
+    const speedBonus = Math.max(0, timeLeft) * 2;
+    return {matchPoints, speedBonus, total: matchPoints + speedBonus};
+  }
+
+  function gradeFor(matchPoints){
+    const pct = matchPoints/60;
+    if(pct >= 0.8) return {grade:'S', caption:'ICONIC', color:'var(--acid)'};
+    if(pct >= 0.55) return {grade:'A', caption:'CHIC', color:'#EDE6D6'};
+    if(pct >= 0.3) return {grade:'B', caption:'DECENT', color:'var(--gold)'};
+    return {grade:'C', caption:'MESSY', color:'var(--crimson)'};
+  }
+
+  function lockLook(){
+    if(locked) return;
+    locked = true;
+    clearInterval(timerId);
+    lockBtn.classList.remove('ready');
+
+    const {matchPoints, speedBonus, total} = scoreRound();
+    totalScore += total;
+    const g = gradeFor(matchPoints);
+    if(g.grade === 'S' || g.grade === 'A' || g.grade === 'B'){ streak += 1; } else { streak = 0; }
+
+    el('stampGrade').textContent = g.grade;
+    el('stampGrade').style.color = g.color;
+    el('stampGrade').style.borderColor = g.color;
+    el('stampCaption').textContent = g.caption;
+    el('stampCaption').style.color = g.color;
+    el('stampPoints').textContent = `+${total} PTS  (match ${matchPoints} · speed ${speedBonus})`;
+    overlay.classList.add('show');
+
+    setTimeout(()=>{
+      overlay.classList.remove('show');
+      round += 1;
+      if(round >= TOTAL_ROUNDS){
+        showFinal();
+      } else {
+        startRound();
+      }
+    }, 1400);
+  }
+
+  function showFinal(){
+    gameBox.classList.add('hidden');
+    finalScreen.classList.remove('hidden');
+    let title;
+    if(totalScore >= 400) title = 'Runway Icon';
+    else if(totalScore >= 300) title = 'Editorial Favorite';
+    else if(totalScore >= 180) title = 'Style Student';
+    else title = 'Back To The Drawing Board';
+    el('finalTitle').textContent = title;
+    el('finalScore').textContent = totalScore;
+  }
+
+  function resetGame(){
+    round = 0; streak = 0; totalScore = 0;
+    finalScreen.classList.add('hidden');
+    gameBox.classList.remove('hidden');
+    startRound();
+  }
+
+  lockBtn.addEventListener('click', ()=>{
+    if(lockBtn.classList.contains('ready')) lockLook();
+  });
+  el('playAgainBtn').addEventListener('click', resetGame);
+
+  startRound();
+})();
+</script>
+
+</body>
+</html>
